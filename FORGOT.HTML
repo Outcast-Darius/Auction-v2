@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>password Reset</title>
+    <link rel="stylesheet" href="style.css">
+
+
+<script>
+function setTheme(theme){
+    
+    document.body.className="";
+    document.body.classList.add(theme);
+    localStorage.setItem("theme",theme);
+    
+}
+
+
+  window.addEventListener("load",()=>{
+    const localTheme=localStorage.getItem("theme") || "light";
+    setTheme(localTheme);
+    
+    document.getElementById(localTheme).checked=true;
+    
+    
+});</script>
+
+
+</head>
+<body>
+    
+    
+    <section>
+    <form action="" id="email-form">
+    <h4>Send Reset Link</h4>
+    <p>Enter either Email to get reset link</p>
+    
+    <fieldset>
+    <legend>Email address<sup>*</sup></legend>
+    <input type="email" name="email" id="email" placeholder="e.g.@example@gmail.com">
+    
+    </fieldset>
+    <button id="generate" >Send Email</button><br>
+    
+    <a id="reroute" href="LOGIN.HTML">Back</a>
+    
+    </form>
+    </section>
+    
+    
+    
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";    
+    import { getAuth ,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDocs,query,where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js"
+    //import { useState} from'react';
+    
+    const firebaseConfig = {
+        apiKey: "AIzaSyC6h2xegIwjeAHQVsPNyD-LI5JvBgrmS-c",
+        authDomain: "auction-8a92a.firebaseapp.com",
+        projectId: "auction-8a92a",
+        storageBucket: "auction-8a92a.firebasestorage.app",
+        messagingSenderId: "414092650508",
+        appId: "1:414092650508:web:87420c9788157020262629"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+
+    const db = getFirestore(app); 
+    const auth = getAuth(app);   
+    window.db=db;
+    
+    const send=document.getElementById("generate"); 
+    const email=document.getElementById("email"); 
+    
+    async function sendResetEmail(emailValue) {
+        try{
+        
+        
+        await sendPasswordResetEmail(auth,emailValue)
+        alert("Check your inbox for reset link.\n If you can not find the link check spam section.");
+        window.location.href="LOGIN.HTML";
+        
+        }
+        catch (e){
+        console.error("Error sending email:",e.code)
+        
+        }
+    };
+    
+    send.addEventListener("click",(e)=>{
+    e.preventDefault();
+    const emailValue=email.value;
+    
+    if(emailValue){
+        sendResetEmail(emailValue);
+        
+    }
+    else{
+        alert("Please fill in your email");
+        return;
+    }
+    });
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </script>
+    
+</body>
+</html>
